@@ -1,0 +1,174 @@
+---
+import { BiMailSend, BiSend, BiUser } from "react-icons/bi";
+import Layout from "../../layouts/Layout.astro";
+import { IoMdText } from "react-icons/io";
+import { socialNetworks } from "../../data/dataSocialNetworks";
+import SlideTransition from "../../components/ui/SlideTransition.astro";
+import { BsBodyText } from "react-icons/bs";
+
+export async function getStaticPaths() {
+  return [{ params: { locale: "es" } }, { params: { locale: "en" } }];
+}
+
+const key = "b34f40a8-4341-48c3-af64-9b379b1c86df";
+
+const { locale } = Astro.params;
+---
+
+<Layout title="AFOG Solutions - Contact">
+  <div class="relative flex items-center justify-center min-h-screen">
+    <div class="grid lg:grid-cols-2 justify-items-center">
+      <div class="flex flex-col items-center justify-center pb-12">
+        <h1
+          class="text-4xl leading-tight text-center mb-3 text-secondary animate-slide-in-top"
+        >
+          {locale === "es" ? "Contáctanos" : "Contact us"}
+        </h1>
+
+        <p
+          class="mx-auto mb-3 text-lg md:mx-0 md:mb-8 text-justify lg:text-center w-[30ch] md:w-[50ch] animate-slide-in-left"
+        >
+          {
+            locale === "es"
+              ? "Si tienes un proyecto en mente, una pregunta o simplemente quieres charlar sobre tecnología, no dudes en contactarme. Estoy disponible para colaborar y ofrecerte el mejor servicio posible. ¡Espero saber de ti pronto!"
+              : "If you have a project in mind, a question or simply want to chat about technology, do not hesitate to contact me. I am available to collaborate and offer you the best possible service. I hope to know about you soon!"
+          }
+        </p>
+
+        <div
+          class="flex flex-wrap items-center justify-center gap-7 animate-fade-in"
+        >
+          {
+            socialNetworks.map((item) => (
+              <a
+                class="p-3 bg-gray-800 rounded-full inline-flex items-center gap-1 group relative overflow-hidden hover:shadow-2xl hover:shadow-gray-500 transition-all hover:-translate-x-2 hover:-translate-y-2 active:-translate-x-1 active:-translate-y-1 active:shadow-xl"
+                target="_blank"
+                href={item.src}
+              >
+                <item.Icon size={20} />
+                {item.title}
+
+                <div class="absolute inset-0 flex h-full w-full justify-center [transform:skew(-12deg)_translateX(-100%)] group-hover:duration-1000 group-hover:[transform:skew(-12deg)_translateX(100%)]">
+                  <div class="relative h-full w-8 bg-white/20" />
+                </div>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+      <div>
+        <div
+          class="bg-gradient-to-br from-slate-900/30 to-slate-800/30 backdrop-blur-xs lg:w-[420px] rounded-3xl p-6 lg:p-8 shadow-2xl shadow-black/50 border border-slate-700/50 animate-slide-in-right"
+        >
+          <form
+            class="flex flex-col gap-5"
+            action="https://api.web3forms.com/submit"
+            method="POST"
+          >
+            <input type="hidden" name="access_key" value={key} />
+            <input
+              type="hidden"
+              name="redirect"
+              value="https://web3forms.com/success"
+            />
+
+            <!-- Título opcional -->
+            <h2 class="text-2xl font-bold text-white mb-2 text-center">
+              {locale === "es" ? "Escríbanos" : "Write us"}
+            </h2>
+
+            <!-- Campo Email -->
+            <div class="relative group">
+              <div
+                class="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-purple-600/20 rounded-xl blur-xl group-hover:blur-2xl transition-all duration-300 opacity-0 group-hover:opacity-100"
+              >
+              </div>
+              <div class="relative">
+                <BiMailSend
+                  className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-blue-400 transition-all duration-300 z-10"
+                  size={22}
+                />
+                <input
+                  type="email"
+                  name="email"
+                  id="email"
+                  placeholder={`${locale === "es" ? "Tu correo electrónico" : "Your email"}`}
+                  required
+                  class="w-full pl-14 pr-4 py-4 bg-slate-800/50 border border-slate-600/50 rounded-xl text-slate-100 placeholder-slate-500 focus:border-blue-500/50 focus:bg-slate-800/70 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all duration-300"
+                />
+              </div>
+            </div>
+
+            <!-- Campo Nombre -->
+            <div class="relative group">
+              <div
+                class="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-purple-600/20 rounded-xl blur-xl group-hover:blur-2xl transition-all duration-300 opacity-0 group-hover:opacity-100"
+              >
+              </div>
+              <div class="relative">
+                <BiUser
+                  className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-blue-400 transition-all duration-300 z-10"
+                  size={22}
+                />
+                <input
+                  type="text"
+                  name="name"
+                  id="name"
+                  placeholder={`${locale === "es" ? "Tu nombre completo" : "Your full name"}`}
+                  required
+                  class="w-full pl-14 pr-4 py-4 bg-slate-800/50 border border-slate-600/50 rounded-xl text-slate-100 placeholder-slate-500 focus:border-blue-500/50 focus:bg-slate-800/70 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all duration-300"
+                />
+              </div>
+            </div>
+
+            <!-- Campo Mensaje -->
+            <div class="relative group">
+              <div
+                class="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-purple-600/20 rounded-xl blur-xl group-hover:blur-2xl transition-all duration-300 opacity-0 group-hover:opacity-100"
+              >
+              </div>
+              <div class="relative">
+                <BsBodyText
+                  className="absolute left-4 top-5 text-slate-400 group-focus-within:text-blue-400 transition-all duration-300 z-10"
+                  size={22}
+                />
+                <textarea
+                  name="message"
+                  id="message"
+                  placeholder={`${locale === "es" ? "Escribe tu mensaje aquí..." : "Write your message here ..."}`}
+                  required
+                  rows={4}
+                  class="w-full pl-14 pr-4 py-4 bg-slate-800/50 border border-slate-600/50 rounded-xl text-slate-100 placeholder-slate-500 focus:border-blue-500/50 focus:bg-slate-800/70 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all duration-300 resize-none"
+                ></textarea>
+              </div>
+            </div>
+
+            <!-- Botón Enviar -->
+            <div class="relative w-full group">
+              <div
+                class="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-purple-600/20 rounded-xl blur-xl group-hover:blur-2xl transition-all duration-300 opacity-0 group-hover:opacity-100"
+              >
+              </div>
+
+              <button
+                type="submit"
+                class="mt-2 overflow-hidden rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 p-[2px] transition-all duration-300 w-full hover:scale-105"
+              >
+                <div
+                  class="relative flex items-center justify-center gap-2 rounded-[10px] bg-slate-900 px-6 py-4 transition-all duration-300"
+                >
+                  <BiSend size={20} />
+                  <span class="font-semibold text-white">
+                    {
+                      `${locale === "es" ? "Enviar mensaje" : "Send message"}`
+                    }</span
+                  >
+                </div>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</Layout>

@@ -1,0 +1,16 @@
+---
+import Introduction from "../../components/about-me/Introduction.astro";
+import Technologies from "../../components/about-me/Technologies.astro";
+import TimeLine from "../../components/about-me/TimeLine.astro";
+import Layout from "../../layouts/Layout.astro";
+
+export async function getStaticPaths() {
+  return [{ params: { locale: "es" } }, { params: { locale: "en" } }];
+}
+---
+
+<Layout title="AFOG Solutions - About Me">
+  <Introduction />
+  <Technologies />
+  <TimeLine />
+</Layout>

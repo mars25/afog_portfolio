@@ -1,0 +1,52 @@
+---
+const { locale } = Astro.params;
+---
+
+<div class="flex items-center justify-center flex-col gap-3 relative mt-20">
+  <h1
+    class="text-3xl leading-tight text-center md:text-4xl md:mb-5 animate-slide-in-top"
+  >
+    {
+      locale == "es" ? (
+        <div>
+          Mis <span class="font-bold text-secondary">servicios</span>
+        </div>
+      ) : (
+        <div>
+          My <span class="font-bold text-secondary">services</span>
+        </div>
+      )
+    }
+  </h1>
+
+  <p
+    class="mx-auto mb-3 text-lg md:mx-0 md:mb-8 text-center text-balance md:text-justify md:w-[57ch] animate-slide-in-right"
+  >
+    {
+      locale == "es" ? (
+        <>
+          Impulsa tu negocio con soluciones robustas y escalables. Ofrezco desarrollo desktop, web y móvil, tanto en frontend como en backend, adaptado a tus necesidades.
+
+Aplicaciones Desktop: Desarrollo en C# y .NET, ideales para entornos empresariales que requieren estabilidad y alto rendimiento.
+Aplicaciones Web: Soluciones dinámicas y seguras con PHP y Laravel, complementadas con tecnologías modernas como React para interfaces interactivas.
+Aplicaciones Móviles: Desarrollo nativo y multiplataforma con React Native, garantizando experiencias fluidas en iOS y Android.
+
+Además, integración con SQL Server o cualquier otro Gestor para bases de datos robustas y optimización de lógica de negocio compleja.
+
+Mi objetivo: entregar código limpio, diseño intuitivo y soluciones que potencien tu presencia digital y tu productividad.
+        </>
+      ) : (
+        <>
+          Boost your business with robust and scalable solutions. I offer desktop, web, and mobile development, covering both frontend and backend, fully tailored to your needs.
+
+Desktop Applications: Built with C# and .NET, perfect for enterprise environments that demand stability and high performance.
+Web Applications: Dynamic and secure solutions using PHP and Laravel, enhanced with modern technologies like React for interactive user experiences.
+Mobile Applications: Native and cross-platform development with React Native, delivering smooth and responsive apps for iOS and Android.
+
+Additionally, I provide integration with SQL Server or other database systems, ensuring strong data management and optimized business logic.
+My goal: Deliver clean code, intuitive design, and solutions that strengthen your digital presence and boost productivity.
+        </>
+      )
+    }
+  </p>
+</div>

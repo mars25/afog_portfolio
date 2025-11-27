@@ -1,0 +1,55 @@
+---
+import type { ServiceType } from "../../data/dataService";
+import TiltWrapper from "../../components/ui/TiltWrapper";
+import IconoDinamico from "../ui/IconoDinamico";
+
+interface Props extends ServiceType {}
+
+const {
+  id,
+  shadodColor,
+  icon,
+  description,
+  title,
+  bgCaracteristica,
+  caracteristicas,
+  color,
+} = Astro.props;
+---
+
+<div id={`serv-${id}`} class="duration-500 backdrop-blur-xs animate-fade-in">
+  <TiltWrapper shadowColor={shadodColor ? shadodColor : ""} client:load>
+    <div
+      class="p-7 rounded-lg transition-transform duration-300 flex flex-col items-center text-center group-hover:translate-z-[120px] fade-in"
+    >
+      <div class="mb-4 text-5xl">
+        <IconoDinamico
+          nombre={icon}
+          className={"mb-4 text-6xl service-icon" + ` ${color}`}
+        />
+      </div>
+      <h3 class="text-xl font-semibold text-white mb-2">
+        {title}
+      </h3>
+      <p
+        class="text-gray-400 text-sm leading-relaxed mb-4 text-center w-[33ch]"
+      >
+        {description}
+      </p>
+      <div class="flex flex-wrap justify-center gap-2 mt-auto">
+        {
+          caracteristicas?.map((val, index) => (
+            <span
+              class={
+                "text-white text-xs font-semibold px-2 py-1 rounded" +
+                ` ${bgCaracteristica}`
+              }
+            >
+              {val}
+            </span>
+          ))
+        }
+      </div>
+    </div>
+  </TiltWrapper>
+</div>

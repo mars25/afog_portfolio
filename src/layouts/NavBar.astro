@@ -1,0 +1,65 @@
+---
+import { MenuCell } from "../components/nav/MenuCell";
+import { MenuLocate } from "../components/nav/MenuLocate";
+import { dataNavbar } from "../data/nav-bar";
+import { Image } from "astro:assets";
+import Logo from "../assets/images/logo.png";
+import { SiReaddotcv } from "react-icons/si";
+
+const { pathname } = Astro.url;
+const { locale } = Astro.params;
+
+pathname.includes;
+---
+
+<nav
+  class="fixed w-full top-0 shadow-lg flex items-center justify-between gap-1 px-7 z-40"
+>
+  <div class="absolute inset-0 backdrop-blur-md -z-10"></div>
+  <!-- LOGO AND NAV BTN SM-->
+  <div class="flex items-center justify-center gap-3">
+    <div class="h-[70px] flex items-center justify-center md:hidden">
+      <MenuCell locale={locale} pathname={pathname} client:load />
+    </div>
+    <a href={`/${locale}`}>
+      <Image
+        src={Logo}
+        alt="logo image"
+        width={53}
+        class="drop-shadow-xl drop-shadow-gray-500"
+        format="webp"
+      />
+    </a>
+  </div>
+  <!-- NAV LINKS MD-->
+  <div class="hidden md:flex items-center justify-center gap-1 relative">
+    {
+      dataNavbar.map((item) => (
+        <a
+          class={`cursor-pointer w-[100px] flex items-center justify-center h-[70px] hover:text-[#f5a977e6] ${(pathname == `/${locale}/${item.link}` || pathname == `/${locale}/${item.link}/`) && "text-secondary pointer-events-none border-b bg-[#342c50a2]"} 
+          ${(pathname === `/${locale}` || pathname === `/${locale}/`) && item.link.length == 0 && "text-secondary pointer-events-none border-b bg-[#342c50a2]"}`}
+          href={item.link.length > 0 ? `/${locale}/${item.link}` : `/${locale}`}
+        >
+          {locale === "es" ? item.title.es : item.title.en}
+        </a>
+      ))
+    }
+  </div>
+  <!-- BTB ACTIONS -->
+  <div class="flex items-center justify-center gap-5">
+    <!-- <MenuCV client:load /> -->
+    <a
+      href="/doc/CV Manuel Rivera.pdf"
+      class="flex items-center justify-center gap-1 cursor-pointer hover:text-secondary transition-colors"
+      target="_blank"
+    >
+      <SiReaddotcv size={24} />
+      CV
+    </a>
+    <MenuLocate
+      locate_web={locale === "es" ? "ES" : "EN"}
+      pathname={pathname}
+      client:load
+    />
+  </div>
+</nav>

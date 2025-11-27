@@ -1,0 +1,68 @@
+---
+import { Image } from "astro:assets";
+import { TypeAnimation } from "react-type-animation";
+import Pcg1 from "../../assets/images/pcg1.png";
+
+/* const { locale } = Astro.params; */
+const { locale } = Astro.params.locale ?? 'es'; // o 'en', según tu default
+---
+
+<div class="relative z-30 pb-24 md:pb-0">
+  <div class="grid grid-cols-1 md:grid-cols-2 justify-items-center gap-7">
+    <div class="flex items-center justify-center md:justify-end">
+      <Image
+        src={Pcg1}
+        width={500}
+        class="lg:w-[500px] mask-b-from-50 animate-slide-in-left"
+        alt="image section home hero"
+        format="webp"
+      />
+    </div>
+
+    <div class="flex items-center justify-start flex-col relative">
+      <h1
+        class="mb-5 text-2xl leading-tight text-center md:text-3xl md:mb-10 h-[70px] animate-slide-in-top"
+      >
+        {locale == "es" ? "Si puedes pensarlo," : "If you can dream it,"}
+        <TypeAnimation
+          client:load         
+          sequence={[
+            `${locale == "es" ? "puedo diseñártelo" : "I can design it for you"}`,
+            1000,
+            `${locale == "es" ? "puedo estimar tus costos" : "I can estimate your costs"}`,
+            1000,
+            `${locale == "es" ? "puedo desarrollártelo" : "I can build it for you"}`,
+            1000,
+            `${locale == "es" ? "puedo demostrártelo" : "I can showcase it to you"}`,
+            1000,
+            `${locale == "es" ? "puedo optimizártelo" : "I can optimize it for you"}`,
+            1000,
+            `${locale == "es" ? "puedo lanzártelo a tu público" : "I can launch it to your audience"}`,
+          ]}
+          wrapper="span"
+          speed={0}
+          repeat={Infinity}
+          className="block font-bold text-secondary"
+        />
+      </h1>
+
+      <!-- <div
+        class="flex items-center justify-center gap-3 lg:justify-start md:gap-10 flex-col sm:flex-row mt-7 sm:mt-0"
+      >
+        <a
+          href={`${locale}/portfolio`}
+          class="px-3 py-2 transition-all duration-300 border-2 cursor-pointer text-md w-[160px] text-center rounded-xl hover:shadow-xl hover:shadow-white/50"
+        >
+          {locale == "es" ? "Ver Proyectos" : "See Projects"}
+        </a>
+
+        <a
+          href={`${locale}/contact`}
+          class="px-3 py-2 transition-all duration-300 border-2 cursor-pointer text-secondary border-secondary text-md w-[163px] rounded-xl hover:shadow-xl hover:shadow-[#f5731ce6]/50 text-center backdrop-blur-sm"
+        >
+          {locale == "es" ? "Contacta Conmigo" : "Contact me"}
+        </a> -->
+      <!-- </div> -->
+    </div>
+  </div>
+</div>

@@ -1,0 +1,50 @@
+---
+import { ClientRouter } from "astro:transitions";
+import "../styles/global.css";
+import Footer from "./Footer.astro";
+import { slide } from "astro:transitions";
+import NavBar from "./NavBar.astro";
+import Particles from "../components/ui/Particles.astro";
+import { Image } from "astro:assets";
+import BGImage from "../assets/images/herobg.png";
+
+//transition:animate={slide({ duration: 300 })}
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content="Astro description" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <ClientRouter />
+  </head>
+  <body class="min-h-dvh bg-light font-sans">
+    <NavBar />
+    <Image
+      src={BGImage}
+      alt="bg image"
+      class="h-dvh object-cover fixed inset-0 opacity-40"
+      loading="eager"
+      format="webp"
+    />
+    <Particles />
+
+    <div
+      class="min-h-screen max-w-screen px-3 lg:px-14 pt-20 overflow-x-hidden"
+    >
+      <slot />
+    </div>
+
+    <!-- <Footer /> -->
+  </body>
+</html>

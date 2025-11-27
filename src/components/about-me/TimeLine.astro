@@ -1,0 +1,31 @@
+---
+import { dataTimeLine } from "../../data/dataTimeLine";
+
+import VerticalTimeLineC from "../../components/about-me/VerticalTimeLineC";
+
+const { locale } = Astro.params;
+
+const data = locale === "es" ? dataTimeLine.es : dataTimeLine.en;
+---
+
+<div
+  class="flex items-center justify-center pt-24 mb-24 relative flex-col gap-3"
+  id="time_line"
+>
+  <h1 class="text-3xl leading-tight my-7 text-center">
+    {
+      locale == "es" ? (
+        <>
+          <span class="font-bold text-secondary">Mi </span>Trayectoria
+          Profesional
+        </>
+      ) : (
+        <>
+          <span class="font-bold text-secondary">My </span>Carrer Path
+        </>
+      )
+    }
+  </h1>
+
+  <VerticalTimeLineC client:load data={data} />
+</div>

@@ -1,0 +1,48 @@
+---
+import { Image } from "astro:assets";
+import { dataTechnologies, colors } from "../../data/dataTechnologies";
+import TiltWrapper from "../ui/TiltWrapper";
+import { nan } from "astro:schema";
+---
+
+<div
+  class="flex flex-col items-center justify-center gap-1 relative mb-10 pt-20"
+  id="tecnologies"
+>
+  <h1 class="text-4xl my-7 pb-12">Tecnologías</h1>
+
+  <div
+    class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 justify-items-center gap-12"
+  >
+    {
+      dataTechnologies.map(({ name, image, languages }, index) => (
+        <div class="animate-fade-in backdrop-blur-xs">
+          <TiltWrapper client:load>
+            <div class="flex flex-col justify-center items-center text-[22px] text-white transition-transform duration-300 group-hover:translate-z-15 relative h-full">
+              <Image
+                src={image}
+                height={100}
+                alt={`image ${name}`}
+                class="transition-all drop-shadow-blue-900 drop-shadow-xs group-hover:drop-shadow-violet-900 group-hover:drop-shadow-2xl"
+                format="webp"
+              />
+
+              <h2 class="italic">{name}</h2>
+              <div class="text-[14px] flex items-center justify-center gap-3 absolute bottom-7">
+                {languages?.map((val, index) => (
+                  <span
+                    class={
+                      "rounded-full w-10 border-2 text-center" + colors[index]
+                    }
+                  >
+                    {val}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </TiltWrapper>
+        </div>
+      ))
+    }
+  </div>
+</div>

@@ -1,0 +1,14 @@
+---
+import Introduction from "../../components/services/Introduction.astro";
+import ListServices from "../../components/services/ListServices.astro";
+import Layout from "../../layouts/Layout.astro";
+
+export async function getStaticPaths() {
+  return [{ params: { locale: "es" } }, { params: { locale: "en" } }];
+}
+---
+
+<Layout title="AFOG Solutions - Services">
+  <Introduction />
+  <ListServices />
+</Layout>

@@ -1,0 +1,45 @@
+---
+import { dataService } from "../../data/dataService";
+import ServiceCard from "./ServiceCard.astro";
+
+const { locale } = Astro.params;
+
+const data = locale == "es" ? dataService.es : dataService.en;
+---
+
+<div class="w-full flex items-center justify-center pb-20 mt-10">
+  <div class="grid md:grid-cols-2 gap-12">
+    {
+      data.map(
+        ({
+          id,
+          title,
+          description,
+          bgCaracteristica,
+          icon,
+          caracteristicas,
+          color,
+          shadodColor,
+        }) => (
+          <ServiceCard
+            id={id}
+            icon={icon}
+            description={description}
+            title={title}
+            bgCaracteristica={bgCaracteristica}
+            caracteristicas={caracteristicas}
+            color={color}
+            shadodColor={shadodColor}
+          >
+            {/* <div
+              class="flex flex-col justify-center items-center w-[300px] sm:w-[320px] h-[380px] bg-gray-800 text-white border-gray-600 rounded-[20px]"
+              slot="fallback"
+            >
+              ...loading
+            </div> */}
+          </ServiceCard>
+        )
+      )
+    }
+  </div>
+</div>

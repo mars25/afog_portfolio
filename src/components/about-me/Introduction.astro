@@ -1,0 +1,78 @@
+---
+import { MdKeyboardDoubleArrowDown } from "react-icons/md";
+import FloatNavSS from "../ui/FloatNavSS";
+
+const { locale } = Astro.params;
+---
+
+<div class="pt-27 relative" id="introduction">
+  <h1
+    class="text-3xl leading-tight text-center md:text-4xl animate-slide-in-top"
+  >
+    {
+      locale === "es" ? (
+        <>
+          Acerca <span class="font-bold text-secondary">de mi</span>
+        </>
+      ) : (
+        <>
+          About <span class="font-bold text-secondary">me</span>
+        </>
+      )
+    }
+  </h1>
+  <div class="flex
+    items-center
+    justify-center
+    mt-7">
+    
+<p
+  class="mx-auto mb-3 text-lg md:mx-0 md:mb-8 text-justify w-[30ch] md:w-[63ch] animate-slide-in-right"
+  style="white-space: pre-line;"
+>
+  {
+    locale === "es"
+      ? `Más de 7 años de experiencia desarrollando y dando soporte a sistemas ERP, creando soluciones estables, escalables y críticas para el negocio.
+
+Especializado en desarrollo backend para aplicaciones de escritorio, web y móviles, con experiencia sólida en optimización de rendimiento e integración de lógica de negocio compleja.
+
+Experiencia en tareas frontend y colaboración entre equipos, lo que me permite entender sistemas de extremo a extremo.
+
+Camino al crecimiento profesional y abierto a nuevas oportunidades donde pueda aportar código limpio, resolución de problemas y enfoque en producto.`
+      : `More than 7 years of experience developing and supporting ERP systems, creating stable, scalable, and business-critical solutions.
+
+Specialized in backend development for desktop, web, and mobile applications, with solid experience in performance optimization and integration of complex business logic.
+
+Experienced in frontend tasks and cross-team collaboration, which allows me to understand systems end-to-end.
+
+Committed to professional growth and open to new opportunities where I can contribute clean code, problem-solving skills, and a strong product-focused approach.`
+  }
+</p>
+
+  </div>
+  <div
+    class="flex items-center justify-center gap-3 md:gap-10 w-full flex-col md:flex-row mt-3 animate-fade-in"
+  >
+    <a
+      href="#tecnologies"
+      class="px-3 py-2 transition-all duration-300 border-2 cursor-pointer text-md w-[210px] rounded-xl hover:shadow-xl hover:shadow-white/50 backdrop-blur-xs"
+    >
+      <span class="inline-flex items-center justify-center w-full"
+        ><MdKeyboardDoubleArrowDown className="size-5 animate-bounce mt-2" />
+        {locale == "es" ? "Tecnologías" : "Technologies"}</span
+      >
+    </a>
+
+    <a
+      href="#time_line"
+      class="px-3 py-2 transition-all duration-300 border-2 cursor-pointer text-secondary border-secondary text-md w-[215px] rounded-xl hover:shadow-xl hover:shadow-[#f5731ce6]/50 backdrop-blur-xs"
+    >
+      <span class="inline-flex items-center justify-center w-full">
+        <MdKeyboardDoubleArrowDown className="size-5 animate-bounce mt-2" />
+        {locale == "es" ? "Trayectoria Profesional" : "Carrer Path"}
+      </span>
+    </a>
+  </div>
+</div>
+
+<FloatNavSS client:load />

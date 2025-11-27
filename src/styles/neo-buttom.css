@@ -1,0 +1,31 @@
+.boton-flotante-neumorfico {
+  /* Hereda la mayoría de los estilos anteriores */
+  /* width: 60px;
+  height: 60px; */
+  background-color: #3a3a3a7d;
+
+  border: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #e0e0e0;
+  font-size: 24px; /* Ajustar si usas icono */
+  cursor: pointer;
+  outline: none;
+  /* transition: all 0.3s ease; */
+  box-shadow: 8px 8px 16px rgba(0, 0, 0, 0.4),
+    -8px -8px 16px rgba(255, 255, 255, 0.05);
+}
+
+.boton-flotante-neumorfico:hover {
+  background-color: #4040406c;
+  box-shadow: 6px 6px 12px rgba(0, 0, 0, 0.4),
+    -6px -6px 12px rgba(255, 255, 255, 0.05);
+}
+
+.boton-flotante-neumorfico:active {
+  background-color: #35353581;
+  box-shadow: inset 4px 4px 8px rgba(0, 0, 0, 0.294),
+    inset -4px -4px 8px rgba(255, 255, 255, 0.05);
+  font-size: 23px;
+}
